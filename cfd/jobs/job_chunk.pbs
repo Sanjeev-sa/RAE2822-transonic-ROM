@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N rae_v2
+#PBS -l select=1:ncpus=56
+#PBS -l walltime=24:00:00
+#PBS -j oe
+
+# One node runs the case folders listed in $LIST, 56 at a time (serial SU2 per core).
+cd "$PBS_O_WORKDIR/.."
+export PATH="$SU2_BIN:$PATH"
+export OMP_NUM_THREADS=1
+xargs -a "$LIST" -P 56 -n 1 bash tools/run_case.sh

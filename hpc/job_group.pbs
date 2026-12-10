@@ -1,0 +1,31 @@
+#!/bin/bash
+#PBS -N rom_v2
+#PBS -l select=1:ncpus=56
+#PBS -l walltime=48:00:00
+#PBS -j oe
+
+# Runs several experiments on one node at the same time.
+#   SLOTS="a|b+c|d@1"  ->  three parallel slots: a ; b then c ; d with RAE_SEED=1
+cd "$PBS_O_WORKDIR/.."
+export PATH="$HOME/miniconda3/bin:$PATH"
+export RAE_DATA=${RAE_DATA:-v2}
+LOGS="logs_$RAE_DATA"
+mkdir -p "$LOGS"
+
+IFS='|' read -ra slots <<< "$SLOTS"
+threads=$(( 56 / ${#slots[@]} ))
+export OMP_NUM_THREADS=$threads MKL_NUM_THREADS=$threads OPENBLAS_NUM_THREADS=$threads LOKY_MAX_CPU_COUNT=$threads
+
+run_one() {                       # name or name@seed
+    local exp=${1%@*} seed=0 tag=$1
+    [[ $1 == *@* ]] && seed=${1#*@} && tag="${exp}_s$seed"
+    [ -f "$LOGS/$tag.done" ] && return
+    echo "$(date '+%F %H:%M') start $tag"
+    ( cd experiments && RAE_SEED=$seed python "$exp.py" ) > "$LOGS/$tag.log" 2>&1 && touch "$LOGS/$tag.done"
+    echo "$(date '+%F %H:%M') end $tag"
+}
+
+for slot in "${slots[@]}"; do
+    ( IFS='+' read -ra items <<< "$slot"; for it in "${items[@]}"; do run_one "$it"; done ) &
+done
+wait

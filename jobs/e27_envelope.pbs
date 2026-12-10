@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N e27_env
+#PBS -l select=1:ncpus=56
+#PBS -l walltime=02:00:00
+#PBS -J 1-2
+#PBS -j oe
+
+cd $PBS_O_WORKDIR/experiments
+export RAE_DATA=v2
+export OMP_NUM_THREADS=56
+~/miniconda3/bin/python e27_envelope.py --seed $PBS_ARRAY_INDEX

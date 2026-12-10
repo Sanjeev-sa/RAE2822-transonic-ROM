@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N rae_meshstudy
+#PBS -l select=1:ncpus=56
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -q himem
+
+# 4 cases x 2 meshes = 8 runs in parallel (serial SU2 each, or 8 MPI ranks each if SU2 was built with MPI)
+cd "$PBS_O_WORKDIR"
+export PATH="${SU2_BIN:-$HOME/su2/bin}:$HOME/miniconda3/bin:$PATH"
+NP=${NP:-1}
+python tools/make_cases.py
+for d in runs/*/*/; do
+  ( cd "$d" && [ -f done.txt ] || { \
+      if [ "$NP" -gt 1 ]; then mpirun -n $NP SU2_CFD case.cfg > su2.log 2>&1; else SU2_CFD case.cfg > su2.log 2>&1; fi; \
+      echo ok > done.txt; } ) &
+done
+wait
+python tools/compare.py

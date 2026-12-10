@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N rae_vv
+#PBS -l select=1:ncpus=56
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -q himem
+
+# Grid-convergence and far-field runs (14 runs, one core each), then the GCI analysis.
+cd "$PBS_O_WORKDIR"
+export PATH="${SU2_BIN:-$HOME/su2/bin}:$PATH"
+export OMP_NUM_THREADS=1
+python3 tools/make_runs.py
+ls -d runs/*/ | sed 's#/$##' | xargs -P 14 -n 1 bash ../tools/run_case.sh
+$HOME/miniconda3/bin/python tools/gci.py
