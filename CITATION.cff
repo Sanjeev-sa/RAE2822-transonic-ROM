@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Reduced-order models of viscous transonic flow over the RAE2822 airfoil"
+authors:
+  - family-names: Kumar
+    given-names: Sanjeev
+    affiliation: "Department of Aerospace Engineering, Indian Institute of Technology Bombay"
+    orcid: "https://orcid.org/ORCID_SANJEEV"
+  - family-names: Tewari
+    given-names: Asim
+    affiliation: "Department of Mechanical Engineering, Indian Institute of Technology Bombay"
+  - family-names: Sinha
+    given-names: Aniruddha
+    affiliation: "Department of Aerospace Engineering, Indian Institute of Technology Bombay"
+license: MIT
+repository-code: "https://github.com/Sanjeev-sa/RAE2822_Data_Set_for-transonic"
+doi: "10.5281/zenodo.25046979"
+date-released: 2026-12-10
