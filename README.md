@@ -24,8 +24,8 @@ Data (1097 RANS solutions, meshes, SU2 set-up and model outputs): https://doi.or
 ## Setup
 
 ```bash
-git clone https://github.com/Sanjeev-sa/RAE2822_Data_Set_for-transonic.git
-cd RAE2822_Data_Set_for-transonic
+git clone https://github.com/Sanjeev-sa/RAE2822-transonic-ROM.git
+cd RAE2822-transonic-ROM
 pip install -r requirements.txt
 ```
 
